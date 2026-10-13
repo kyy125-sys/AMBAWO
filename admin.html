@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="id" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - MOIZYSHOP</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              darkest: '#050b18',
+              dark: '#0a1329',
+              card: '#0f1c3f',
+              cyan: '#00d2ff',
+              blue: '#0284c7'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-[#050b18] text-slate-100 selection:bg-cyan-500 selection:text-slate-950 pb-16">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 glass-nav">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3.5 flex items-center justify-between">
+      
+      <!-- Brand Logo -->
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center text-slate-950 shadow-lg shadow-cyan-500/25">
+            <i class="fas fa-bolt text-lg"></i>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-xl sm:text-2xl font-black tracking-wider text-white font-heading">
+              MOIZY<span class="text-cyan-400">ADMIN</span>
+            </span>
+            <span class="text-[9px] uppercase tracking-widest text-slate-400 -mt-1 font-bold">Panel Pengelola Pesanan</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="flex items-center gap-3">
+        <div id="backend-status-indicator" class="flex items-center gap-2 text-xs px-3 py-1.5 rounded-full bg-slate-800 border border-slate-700 text-slate-300">
+          <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          <span>Checking API...</span>
+        </div>
+        <a href="index.html" class="text-xs font-bold bg-[#0f1c3f] hover:bg-[#162a5e] border border-sky-900/60 text-slate-200 px-3.5 py-2 rounded-xl flex items-center gap-1.5 transition-colors">
+          <i class="fas fa-store text-cyan-400"></i> Buka Toko
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    
+    <!-- Dashboard Stats Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+      
+      <!-- Card 1: Total Omset -->
+      <div class="bg-[#0f1c3f] border border-sky-800/60 p-5 rounded-3xl shadow-xl">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Total Omset</span>
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-base">
+            <i class="fas fa-sack-dollar"></i>
+          </div>
+        </div>
+        <h3 id="stat-revenue" class="text-2xl font-black text-white mt-2 font-heading">Rp 0</h3>
+        <p class="text-[11px] text-emerald-400 mt-1 flex items-center gap-1">
+          <i class="fas fa-check-circle"></i> Transaksi Berhasil
+        </p>
+      </div>
+
+      <!-- Card 2: Total Pesanan -->
+      <div class="bg-[#0f1c3f] border border-sky-800/60 p-5 rounded-3xl shadow-xl">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Total Pesanan</span>
+          <div class="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center text-base">
+            <i class="fas fa-receipt"></i>
+          </div>
+        </div>
+        <h3 id="stat-total-orders" class="text-2xl font-black text-white mt-2 font-heading">0</h3>
+        <p class="text-[11px] text-slate-400 mt-1">Semua status transaksi</p>
+      </div>
+
+      <!-- Card 3: Pesanan Sukses -->
+      <div class="bg-[#0f1c3f] border border-sky-800/60 p-5 rounded-3xl shadow-xl">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Top Up Berhasil</span>
+          <div class="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center text-base">
+            <i class="fas fa-check-double"></i>
+          </div>
+        </div>
+        <h3 id="stat-success-orders" class="text-2xl font-black text-white mt-2 font-heading">0</h3>
+        <p class="text-[11px] text-cyan-400 mt-1">Item terkirim otomatis</p>
+      </div>
+
+      <!-- Card 4: Menunggu Bayar -->
+      <div class="bg-[#0f1c3f] border border-sky-800/60 p-5 rounded-3xl shadow-xl">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Menunggu Bayar</span>
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center text-base">
+            <i class="fas fa-hourglass-half"></i>
+          </div>
+        </div>
+        <h3 id="stat-pending-orders" class="text-2xl font-black text-white mt-2 font-heading">0</h3>
+        <p class="text-[11px] text-amber-400 mt-1">Belum transfer / pending</p>
+      </div>
+
+    </div>
+
+    <!-- Orders Management Section -->
+    <div class="bg-[#0f1c3f] border border-sky-800/80 rounded-3xl shadow-2xl p-5 sm:p-6 overflow-hidden">
+      
+      <!-- Table Header & Controls -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-sky-900/80">
+        <div>
+          <h2 class="text-lg font-black text-white font-heading">DAFTAR TRANSAKSI MASUK</h2>
+          <p class="text-xs text-slate-400">Pantau dan kelola seluruh pesanan pelanggan MOIZYSHOP</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Filter Tabs -->
+          <button id="filter-all-btn" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-cyan-500 text-slate-950 transition-colors">Semua</button>
+          <button id="filter-success-btn" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#0a1329] text-slate-300 hover:text-white border border-sky-950 transition-colors">Sukses</button>
+          <button id="filter-pending-btn" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#0a1329] text-slate-300 hover:text-white border border-sky-950 transition-colors">Pending</button>
+
+          <!-- Refresh Button -->
+          <button id="refresh-orders-btn" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#0a1329] text-cyan-400 hover:bg-[#162a5e] border border-sky-900 flex items-center gap-1 transition-colors">
+            <i class="fas fa-sync-alt"></i> Refresh
+          </button>
+        </div>
+      </div>
+
+      <!-- Search Input -->
+      <div class="py-4">
+        <div class="relative max-w-md">
+          <input 
+            type="text" 
+            id="admin-search-input" 
+            placeholder="Cari Invoice, WhatsApp, atau User ID..." 
+            class="w-full bg-[#0a1329] border border-sky-900 rounded-xl pl-10 pr-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"
+          >
+          <i class="fas fa-search absolute left-3.5 top-3 text-slate-400 text-xs"></i>
+        </div>
+      </div>
+
+      <!-- Orders Table -->
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs text-slate-300 border-collapse">
+          <thead>
+            <tr class="border-b border-sky-900/80 text-[11px] uppercase tracking-wider text-slate-400 bg-[#0a1329]/50">
+              <th class="py-3 px-3">Invoice</th>
+              <th class="py-3 px-3">Waktu</th>
+              <th class="py-3 px-3">Game & Item</th>
+              <th class="py-3 px-3">Akun Penerima</th>
+              <th class="py-3 px-3">Total Tagihan</th>
+              <th class="py-3 px-3">Status</th>
+              <th class="py-3 px-3 text-right">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="admin-orders-tbody" class="divide-y divide-sky-950/80 font-medium">
+            <!-- Rendered dynamically -->
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Scripts -->
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script>
+    let allOrders = [];
+    let currentFilter = 'all';
+
+    // Helper Format Rupiah
+    function formatRupiah(num) {
+      return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(num || 0);
+    }
+
+    async function loadAdminData() {
+      // 1. Check API
+      const isOnline = await MoizyAPI.checkHealth();
+      const indicator = document.getElementById('backend-status-indicator');
+      if (indicator) {
+        if (isOnline) {
+          indicator.className = 'flex items-center gap-2 text-xs px-3 py-1.5 rounded-full bg-emerald-950/80 border border-emerald-500/50 text-emerald-300';
+          indicator.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-400"></span> Backend API: Online (Port 5000)';
+        } else {
+          indicator.className = 'flex items-center gap-2 text-xs px-3 py-1.5 rounded-full bg-slate-800 border border-slate-700 text-slate-400';
+          indicator.innerHTML = '<span class="w-2 h-2 rounded-full bg-slate-500"></span> Mode Offline (LocalStorage)';
+        }
+      }
+
+      // 2. Fetch Orders
+      if (isOnline) {
+        allOrders = await MoizyAPI.getAdminOrders();
+      } else {
+        allOrders = typeof getStoredOrders === 'function' ? getStoredOrders() : [];
+      }
+
+      updateStats();
+      renderOrdersTable();
+    }
+
+    function updateStats() {
+      let revenue = 0;
+      let success = 0;
+      let pending = 0;
+
+      allOrders.forEach(o => {
+        if (o.status === 'SUKSES') {
+          revenue += Number(o.total || 0);
+          success++;
+        } else {
+          pending++;
+        }
+      });
+
+      document.getElementById('stat-revenue').textContent = formatRupiah(revenue);
+      document.getElementById('stat-total-orders').textContent = allOrders.length;
+      document.getElementById('stat-success-orders').textContent = success;
+      document.getElementById('stat-pending-orders').textContent = pending;
+    }
+
+    function renderOrdersTable() {
+      const tbody = document.getElementById('admin-orders-tbody');
+      const searchVal = document.getElementById('admin-search-input').value.trim().toLowerCase();
+
+      let filtered = allOrders.filter(o => {
+        const matchFilter = currentFilter === 'all' || 
+          (currentFilter === 'success' && o.status === 'SUKSES') ||
+          (currentFilter === 'pending' && o.status !== 'SUKSES');
+
+        const accString = JSON.stringify(o.accountData || {}).toLowerCase();
+        const matchSearch = searchVal === '' ||
+          o.invoiceId.toLowerCase().includes(searchVal) ||
+          (o.whatsapp && o.whatsapp.includes(searchVal)) ||
+          (o.gameName && o.gameName.toLowerCase().includes(searchVal)) ||
+          accString.includes(searchVal);
+
+        return matchFilter && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" class="text-center py-8 text-slate-500">
+              Tidak ada data transaksi yang sesuai.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = '';
+      filtered.forEach(o => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-[#0a1533]/60 transition-colors';
+
+        const isSuccess = o.status === 'SUKSES';
+        const statusBadge = isSuccess 
+          ? '<span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">SUKSES</span>'
+          : '<span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30">PENDING</span>';
+
+        const accDetails = Object.entries(o.accountData || {})
+          .map(([k, v]) => `${v}`)
+          .join(' / ');
+
+        tr.innerHTML = `
+          <td class="py-3 px-3 font-mono font-bold text-cyan-300">${o.invoiceId}</td>
+          <td class="py-3 px-3 text-slate-400 text-[11px]">${new Date(o.createdAt).toLocaleString('id-ID')}</td>
+          <td class="py-3 px-3">
+            <span class="font-bold text-white block">${o.gameName}</span>
+            <span class="text-[11px] text-cyan-400">${o.item?.name || '-'}</span>
+          </td>
+          <td class="py-3 px-3">
+            <span class="font-mono text-white block">${accDetails}</span>
+            <span class="text-[10px] text-slate-400">WA: ${o.whatsapp || '-'}</span>
+          </td>
+          <td class="py-3 px-3 font-bold text-amber-400">${formatRupiah(o.total)}</td>
+          <td class="py-3 px-3">${statusBadge}</td>
+          <td class="py-3 px-3 text-right space-x-1.5">
+            ${!isSuccess ? `
+              <button onclick="setOrderStatus('${o.invoiceId}', 'SUKSES')" class="px-2.5 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-[10px] transition-colors">
+                <i class="fas fa-check"></i> Set Sukses
+              </button>
+            ` : `
+              <button onclick="setOrderStatus('${o.invoiceId}', 'MENUNGGU_PEMBAYARAN')" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 font-bold text-[10px] transition-colors">
+                Reset
+              </button>
+            `}
+            <a href="tracking.html?invoice=${o.invoiceId}" target="_blank" class="px-2.5 py-1 rounded-lg bg-cyan-950 hover:bg-cyan-900 text-cyan-300 border border-cyan-500/30 font-bold text-[10px] inline-flex items-center gap-1">
+              <i class="fas fa-external-link-alt"></i> Detail
+            </a>
+          </td>
+        `;
+
+        tbody.appendChild(tr);
+      });
+    }
+
+    async function setOrderStatus(invoiceId, newStatus) {
+      if (MoizyAPI.isBackendAvailable) {
+        await MoizyAPI.updateOrderStatus(invoiceId, newStatus);
+      } else {
+        updateOrderStatus(invoiceId, newStatus);
+      }
+      loadAdminData();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadAdminData();
+
+      // Filter bindings
+      document.getElementById('filter-all-btn').onclick = (e) => {
+        currentFilter = 'all';
+        updateFilterUI(e.target);
+        renderOrdersTable();
+      };
+      document.getElementById('filter-success-btn').onclick = (e) => {
+        currentFilter = 'success';
+        updateFilterUI(e.target);
+        renderOrdersTable();
+      };
+      document.getElementById('filter-pending-btn').onclick = (e) => {
+        currentFilter = 'pending';
+        updateFilterUI(e.target);
+        renderOrdersTable();
+      };
+
+      document.getElementById('refresh-orders-btn').onclick = () => {
+        loadAdminData();
+      };
+
+      document.getElementById('admin-search-input').oninput = () => {
+        renderOrdersTable();
+      };
+
+      function updateFilterUI(activeBtn) {
+        ['filter-all-btn', 'filter-success-btn', 'filter-pending-btn'].forEach(id => {
+          const btn = document.getElementById(id);
+          btn.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#0a1329] text-slate-300 hover:text-white border border-sky-950 transition-colors';
+        });
+        activeBtn.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-cyan-500 text-slate-950 transition-colors';
+      }
+    });
+  </script>
+</body>
+</html>
+

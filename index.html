@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="id" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MOIZYSHOP - Top Up Game Murah, Cepat & Terpercaya</title>
+  <meta name="description" content="MOIZYSHOP adalah platform top up game online terpercaya seperti Mobile Legends, Free Fire, Genshin Impact, Valorant dengan proses otomatis 1-3 detik dan pembayaran terlengkap.">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              darkest: '#050b18',
+              dark: '#0a1329',
+              card: '#0f1c3f',
+              cyan: '#00d2ff',
+              blue: '#0284c7'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-[#050b18] text-slate-100 selection:bg-cyan-500 selection:text-slate-950 pb-20 md:pb-0">
+
+  <!-- Top Realtime Notification Ticker -->
+  <div class="bg-gradient-to-r from-[#071330] via-[#0a1e4d] to-[#071330] border-b border-sky-900/40 py-1.5 px-4">
+    <div class="max-w-7xl mx-auto flex items-center justify-between text-xs">
+      <div id="live-ticker-container" class="flex items-center gap-2 overflow-hidden">
+        <!-- Injected via JavaScript -->
+      </div>
+      <div class="hidden md:flex items-center gap-4 text-slate-400">
+        <span class="flex items-center gap-1.5"><i class="fas fa-shield-alt text-cyan-400"></i> Garansi 100% Legal</span>
+        <span class="flex items-center gap-1.5"><i class="fas fa-clock text-emerald-400"></i> Layanan 24 Jam Nonstop</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation Bar -->
+  <header class="sticky top-0 z-40 glass-nav transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3.5 flex items-center justify-between">
+      
+      <!-- Brand Logo -->
+      <a href="index.html" class="flex items-center gap-2.5 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center text-slate-950 shadow-lg shadow-cyan-500/25 group-hover:scale-105 transition-transform">
+          <i class="fas fa-bolt text-lg"></i>
+        </div>
+        <div class="flex flex-col">
+          <span class="text-xl sm:text-2xl font-black tracking-wider text-white font-heading group-hover:text-cyan-300 transition-colors">
+            MOIZY<span class="text-cyan-400">SHOP</span>
+          </span>
+          <span class="text-[9px] uppercase tracking-widest text-slate-400 -mt-1 font-bold">Gaming Top Up #1</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-1.5 lg:gap-3 text-sm font-semibold text-slate-300">
+        <a href="index.html" class="px-3.5 py-2 rounded-xl text-cyan-400 bg-cyan-950/40 border border-cyan-500/30 flex items-center gap-2">
+          <i class="fas fa-home text-xs"></i> Beranda
+        </a>
+        <a href="tracking.html" class="px-3.5 py-2 rounded-xl hover:text-white hover:bg-slate-800/60 transition-all flex items-center gap-2">
+          <i class="fas fa-search text-xs text-cyan-400"></i> Lacak Pesanan
+        </a>
+        <a href="calculator.html" class="px-3.5 py-2 rounded-xl hover:text-white hover:bg-slate-800/60 transition-all flex items-center gap-2">
+          <i class="fas fa-calculator text-xs text-amber-400"></i> Kalkulator WR
+        </a>
+        <a href="#promo-section" class="px-3.5 py-2 rounded-xl hover:text-white hover:bg-slate-800/60 transition-all flex items-center gap-2">
+          <i class="fas fa-tags text-xs text-rose-400"></i> Flash Promo
+        </a>
+      </nav>
+
+      <!-- Right Action & Mobile Toggle -->
+      <div class="flex items-center gap-3">
+        <a href="https://wa.me/6281234567890?text=Halo%20Admin%20MOIZYSHOP%2C%20saya%20butuh%20bantuan" target="_blank" class="hidden sm:flex items-center gap-2 bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow-lg shadow-emerald-600/20 transition-all">
+          <i class="fab fa-whatsapp text-sm"></i> CS WhatsApp
+        </a>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button id="mobile-menu-btn" class="md:hidden w-10 h-10 rounded-xl bg-[#0f1c3f] border border-sky-900/60 text-slate-200 flex items-center justify-center hover:text-white focus:outline-none">
+          <i class="fas fa-bars text-lg"></i>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div id="mobile-menu-drawer" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden transition-opacity duration-300">
+    <div class="fixed top-0 right-0 bottom-0 w-72 bg-[#0a1329] border-l border-sky-900 p-6 flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between pb-6 border-b border-sky-950">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-lg bg-cyan-500 text-slate-950 flex items-center justify-center font-bold">
+              <i class="fas fa-bolt"></i>
+            </div>
+            <span class="font-extrabold text-lg text-white font-heading">MOIZY<span class="text-cyan-400">SHOP</span></span>
+          </div>
+          <button id="close-mobile-menu" class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 flex items-center justify-center">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+
+        <nav class="flex flex-col gap-2 mt-6 font-semibold text-sm">
+          <a href="index.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-cyan-950/60 text-cyan-300 border border-cyan-500/30">
+            <i class="fas fa-home w-5 text-center"></i> Beranda
+          </a>
+          <a href="tracking.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800/60 hover:text-white">
+            <i class="fas fa-search w-5 text-center text-cyan-400"></i> Lacak Pesanan
+          </a>
+          <a href="calculator.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800/60 hover:text-white">
+            <i class="fas fa-calculator w-5 text-center text-amber-400"></i> Kalkulator WR MLBB
+          </a>
+          <a href="#promo-section" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800/60 hover:text-white">
+            <i class="fas fa-tags w-5 text-center text-rose-400"></i> Flash Promo
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-6 border-t border-sky-950">
+        <a href="https://wa.me/6281234567890" target="_blank" class="w-full flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs py-3 rounded-xl shadow-lg">
+          <i class="fab fa-whatsapp text-sm"></i> Bantuan WhatsApp 24/7
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- Hero Banner Carousel & Promo Highlights -->
+    <section class="relative pt-6 pb-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="relative rounded-3xl overflow-hidden border border-sky-900/60 shadow-2xl bg-gradient-to-r from-[#091533] via-[#0d2252] to-[#071330] p-6 sm:p-10 lg:p-12">
+        <div class="relative z-10 max-w-2xl">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-400/30 mb-4 animate-pulse">
+            <i class="fas fa-sparkles text-amber-400"></i> PROMO SPESIAL HARI INI
+          </span>
+          <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-white leading-tight font-heading">
+            TOP UP GAME <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-300 to-blue-500 text-glow">KILAT 1-3 DETIK</span>
+          </h1>
+          <p class="mt-4 text-slate-300 text-sm sm:text-base leading-relaxed">
+            Selamat datang di <strong>MOIZYSHOP</strong>. Layanan top up resmi game favorit Mobile Legends, Free Fire, Genshin Impact & Valorant dengan harga termurah, aman 100% legal, dan bergaransi resmi.
+          </p>
+
+          <div class="mt-6 flex flex-wrap items-center gap-3">
+            <a href="#katalog-game" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-black text-sm shadow-lg shadow-cyan-500/30 transition-transform active:scale-95 flex items-center gap-2">
+              <i class="fas fa-gamepad"></i> Pilih Game Sekarang
+            </a>
+            <a href="tracking.html" class="px-6 py-3.5 rounded-xl bg-slate-900/80 hover:bg-slate-800 text-slate-200 font-bold text-sm border border-sky-800 transition-all flex items-center gap-2">
+              <i class="fas fa-receipt text-cyan-400"></i> Cek Status Transaksi
+            </a>
+          </div>
+
+          <!-- Promo Code Highlight Banner -->
+          <div class="mt-6 p-3 rounded-2xl bg-[#061026]/80 border border-cyan-500/30 flex items-center justify-between max-w-md">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold text-sm">
+                <i class="fas fa-ticket-alt"></i>
+              </span>
+              <div>
+                <p class="text-[10px] text-slate-400 font-medium">Gunakan Kode Diskon 10%:</p>
+                <p class="text-xs sm:text-sm font-mono font-black text-cyan-300">MOIZYHEMAT</p>
+              </div>
+            </div>
+            <button onclick="navigator.clipboard.writeText('MOIZYHEMAT'); alert('Kode Promo MOIZYHEMAT Disalin!');" class="text-xs bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-400/40 px-3 py-1.5 rounded-lg font-bold transition-all">
+              Salin Kode
+            </button>
+          </div>
+        </div>
+
+        <!-- Decorative Gaming Art Floating -->
+        <div class="absolute right-0 bottom-0 top-0 w-1/2 opacity-20 lg:opacity-40 pointer-events-none overflow-hidden hidden sm:block">
+          <div class="w-full h-full bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-cyan-500/30 via-transparent to-transparent"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Key Advantages / Kenapa MOIZYSHOP -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        
+        <div class="bg-[#0f1c3f]/70 border border-sky-950 p-4 rounded-2xl flex items-center gap-3.5 hover:border-cyan-500/40 transition-colors">
+          <div class="w-11 h-11 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 flex items-center justify-center text-lg shrink-0">
+            <i class="fas fa-bolt"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-xs sm:text-sm text-white">Proses Otomatis</h4>
+            <p class="text-[11px] text-slate-400 mt-0.5">Item masuk 1-3 detik</p>
+          </div>
+        </div>
+
+        <div class="bg-[#0f1c3f]/70 border border-sky-950 p-4 rounded-2xl flex items-center gap-3.5 hover:border-cyan-500/40 transition-colors">
+          <div class="w-11 h-11 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-center text-lg shrink-0">
+            <i class="fas fa-shield-halved"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-xs sm:text-sm text-white">100% Legal & Resmi</h4>
+            <p class="text-[11px] text-slate-400 mt-0.5">Bebas banned & garansi</p>
+          </div>
+        </div>
+
+        <div class="bg-[#0f1c3f]/70 border border-sky-950 p-4 rounded-2xl flex items-center gap-3.5 hover:border-cyan-500/40 transition-colors">
+          <div class="w-11 h-11 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-400 flex items-center justify-center text-lg shrink-0">
+            <i class="fas fa-wallet"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-xs sm:text-sm text-white">Bayar Lengkap</h4>
+            <p class="text-[11px] text-slate-400 mt-0.5">QRIS, E-Wallet & Bank</p>
+          </div>
+        </div>
+
+        <div class="bg-[#0f1c3f]/70 border border-sky-950 p-4 rounded-2xl flex items-center gap-3.5 hover:border-cyan-500/40 transition-colors">
+          <div class="w-11 h-11 rounded-xl bg-indigo-500/10 border border-indigo-500/30 text-indigo-400 flex items-center justify-center text-lg shrink-0">
+            <i class="fas fa-headset"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-xs sm:text-sm text-white">Bantuan 24 Jam</h4>
+            <p class="text-[11px] text-slate-400 mt-0.5">CS ramah siap membantu</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Flash Sale Section -->
+    <section id="promo-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-2.5">
+          <span class="w-3 h-6 bg-gradient-to-b from-amber-400 to-rose-500 rounded-sm"></span>
+          <h2 class="text-lg sm:text-2xl font-black text-white font-heading tracking-wide">
+            FLASH SALE HARI INI
+          </h2>
+          <span class="bg-rose-500/20 text-rose-400 border border-rose-500/30 text-[10px] font-extrabold px-2 py-0.5 rounded-full animate-pulse">
+            TERBATAS
+          </span>
+        </div>
+        <span class="text-xs text-slate-400">Paling Hemat</span>
+      </div>
+
+      <!-- Flash sale items grid -->
+      <div id="flash-sale-grid" class="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- Game Catalog Section (Main Section) -->
+    <section id="katalog-game" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 scroll-mt-20">
+      
+      <!-- Section Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <div class="flex items-center gap-2 mb-1">
+            <span class="w-2.5 h-5 bg-cyan-400 rounded-sm"></span>
+            <h2 class="text-xl sm:text-3xl font-black text-white font-heading tracking-wide">
+              KATALOG GAME TERPOPULER
+            </h2>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-400">Pilih game favoritmu dan nikmati kemudahan top up instan</p>
+        </div>
+
+        <!-- Search Bar Input -->
+        <div class="relative w-full md:w-80">
+          <input 
+            type="text" 
+            id="game-search-input" 
+            placeholder="Cari game (MLBB, FF, Genshin...)" 
+            class="w-full bg-[#0a1329] border border-sky-900 rounded-xl pl-10 pr-4 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition-colors"
+          >
+          <i class="fas fa-search absolute left-3.5 top-3.5 text-slate-400 text-xs"></i>
+        </div>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="flex items-center gap-2 overflow-x-auto pb-3 mb-6 scrollbar-none">
+        <button data-category="all" class="category-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-cyan-500 text-slate-950 border border-cyan-400 shrink-0 transition-all shadow-md shadow-cyan-500/20">
+          <i class="fas fa-th-large mr-1.5"></i> Semua Game
+        </button>
+        <button data-category="mobile" class="category-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#0f1c3f]/80 text-slate-300 border border-sky-900/50 hover:text-white shrink-0 transition-all">
+          <i class="fas fa-mobile-alt mr-1.5"></i> Game Mobile
+        </button>
+        <button data-category="pc" class="category-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#0f1c3f]/80 text-slate-300 border border-sky-900/50 hover:text-white shrink-0 transition-all">
+          <i class="fas fa-desktop mr-1.5"></i> PC Games
+        </button>
+        <button data-category="anime" class="category-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#0f1c3f]/80 text-slate-300 border border-sky-900/50 hover:text-white shrink-0 transition-all">
+          <i class="fas fa-star mr-1.5"></i> Gacha & Anime
+        </button>
+        <button data-category="voucher" class="category-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#0f1c3f]/80 text-slate-300 border border-sky-900/50 hover:text-white shrink-0 transition-all">
+          <i class="fas fa-ticket-alt mr-1.5"></i> Voucher Digital
+        </button>
+      </div>
+
+      <!-- Games Grid -->
+      <div id="game-catalog-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-5">
+        <!-- Rendered dynamically from data.js -->
+      </div>
+    </section>
+
+    <!-- 4 Langkah Mudah Top Up (Codashop Workflow Guide) -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="text-center max-w-xl mx-auto mb-10">
+        <h3 class="text-xl sm:text-3xl font-black text-white font-heading">
+          CARA TOP UP DI <span class="text-cyan-400">MOIZYSHOP</span>
+        </h3>
+        <p class="text-xs sm:text-sm text-slate-400 mt-1">Hanya dalam 4 langkah simpel, diamond langsung masuk ke akunmu</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-[#0a1329] p-5 rounded-2xl border border-sky-950 relative">
+          <span class="step-number mb-3">1</span>
+          <h4 class="font-bold text-sm text-white mb-1">Pilih Game</h4>
+          <p class="text-xs text-slate-400">Cari game favorit Anda pada katalog MOIZYSHOP.</p>
+        </div>
+        <div class="bg-[#0a1329] p-5 rounded-2xl border border-sky-950 relative">
+          <span class="step-number mb-3">2</span>
+          <h4 class="font-bold text-sm text-white mb-1">Masukkan User ID</h4>
+          <p class="text-xs text-slate-400">Ketikkan User ID dan Server akun game Anda dengan benar.</p>
+        </div>
+        <div class="bg-[#0a1329] p-5 rounded-2xl border border-sky-950 relative">
+          <span class="step-number mb-3">3</span>
+          <h4 class="font-bold text-sm text-white mb-1">Pilih Nominal & Bayar</h4>
+          <p class="text-xs text-slate-400">Pilih jumlah item dan metode pembayaran seperti QRIS atau E-Wallet.</p>
+        </div>
+        <div class="bg-[#0a1329] p-5 rounded-2xl border border-sky-950 relative">
+          <span class="step-number mb-3">4</span>
+          <h4 class="font-bold text-sm text-white mb-1">Item Otomatis Masuk</h4>
+          <p class="text-xs text-slate-400">Dalam hitungan 1-3 detik, item langsung mendarat di akun game Anda!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer Testimonials -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <h3 class="text-xl sm:text-2xl font-black text-white font-heading">
+            ULASAN PELANGGAN MOIZYSHOP
+          </h3>
+          <p class="text-xs text-slate-400">Ribuan gamer telah mempercayakan top up kepada kami</p>
+        </div>
+        <div class="flex items-center gap-1 text-amber-400 text-sm">
+          <i class="fas fa-star"></i>
+          <span class="font-extrabold text-white text-xs">4.9 / 5.0</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-[#0f1c3f]/80 p-4 rounded-2xl border border-sky-900/60 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-1 text-amber-400 text-xs mb-2">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <p class="text-xs text-slate-300 italic">"Gokil parah! Baru transfer QRIS, gak sampai 5 detik Weekly Diamond Pass langsung masuk di MLBB. MOIZYSHOP emang rekomen banget!"</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-sky-950 flex items-center justify-between">
+            <span class="text-xs font-bold text-white">Rizky Ramadhan</span>
+            <span class="text-[10px] text-cyan-400 font-semibold">MLBB</span>
+          </div>
+        </div>
+
+        <div class="bg-[#0f1c3f]/80 p-4 rounded-2xl border border-sky-900/60 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-1 text-amber-400 text-xs mb-2">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <p class="text-xs text-slate-300 italic">"Beli skin Kuronami langsung gas topup di sini. Harga jauh lebih murah dibanding tempat lain dan CS ramah banget!"</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-sky-950 flex items-center justify-between">
+            <span class="text-xs font-bold text-white">Dimas Anggara</span>
+            <span class="text-[10px] text-rose-400 font-semibold">Valorant</span>
+          </div>
+        </div>
+
+        <div class="bg-[#0f1c3f]/80 p-4 rounded-2xl border border-sky-900/60 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-1 text-amber-400 text-xs mb-2">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <p class="text-xs text-slate-300 italic">"Topup Genshin aman dan legal, UID doang tanpa password jadi terjamin aman privasi. Bakal langganan terus!"</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-sky-950 flex items-center justify-between">
+            <span class="text-xs font-bold text-white">Amanda Putri</span>
+            <span class="text-[10px] text-cyan-400 font-semibold">Genshin</span>
+          </div>
+        </div>
+
+        <div class="bg-[#0f1c3f]/80 p-4 rounded-2xl border border-sky-900/60 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-1 text-amber-400 text-xs mb-2">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <p class="text-xs text-slate-300 italic">"Promo kode MOIZYHEMAT beneran motong harga banyak. Top up 720 Diamond Free Fire langsung masuk kilat!"</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-sky-950 flex items-center justify-between">
+            <span class="text-xs font-bold text-white">Fajar Nugraha</span>
+            <span class="text-[10px] text-amber-400 font-semibold">Free Fire</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Payment Partners Showcase -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 border-t border-sky-950">
+      <p class="text-center text-xs font-bold text-slate-400 uppercase tracking-wider mb-4">
+        Didukung Metode Pembayaran Terlengkap & Resmi di Indonesia
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-6 sm:gap-10 opacity-75 grayscale hover:grayscale-0 transition-all duration-300">
+        <span class="text-xs font-black tracking-wider text-white">QRIS</span>
+        <span class="text-xs font-black tracking-wider text-sky-400">DANA</span>
+        <span class="text-xs font-black tracking-wider text-emerald-400">GOPAY</span>
+        <span class="text-xs font-black tracking-wider text-purple-400">OVO</span>
+        <span class="text-xs font-black tracking-wider text-orange-400">SHOPEEPAY</span>
+        <span class="text-xs font-black tracking-wider text-blue-500">BCA</span>
+        <span class="text-xs font-black tracking-wider text-blue-400">MANDIRI</span>
+        <span class="text-xs font-black tracking-wider text-sky-500">BRI</span>
+        <span class="text-xs font-black tracking-wider text-red-500">ALFAMART</span>
+        <span class="text-xs font-black tracking-wider text-blue-600">INDOMARET</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-[#040813] border-t border-sky-950/80 pt-12 pb-16 px-4 sm:px-6 lg:px-8 text-slate-400 text-xs">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
+      
+      <!-- Brand & About -->
+      <div class="md:col-span-2">
+        <div class="flex items-center gap-2 mb-3">
+          <div class="w-8 h-8 rounded-lg bg-cyan-500 text-slate-950 flex items-center justify-center font-bold">
+            <i class="fas fa-bolt"></i>
+          </div>
+          <span class="font-black text-xl text-white font-heading">MOIZY<span class="text-cyan-400">SHOP</span></span>
+        </div>
+        <p class="text-slate-400 text-xs leading-relaxed max-w-md">
+          <strong>MOIZYSHOP</strong> adalah platform penyedia layanan isi ulang (top up) voucher dan item game terpercaya di Indonesia. Kami menjamin keamanan akun dengan legalitas 100% dan pengiriman instan 24 jam nonstop.
+        </p>
+        <p class="text-slate-500 text-[11px] mt-3">
+          © 2026 MOIZYSHOP. All rights reserved. Hak Cipta Dilindungi Undang-Undang.
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h5 class="font-bold text-white text-sm mb-3">Navigasi Cepat</h5>
+        <ul class="space-y-2">
+          <li><a href="index.html" class="hover:text-cyan-400 transition-colors">Beranda</a></li>
+          <li><a href="tracking.html" class="hover:text-cyan-400 transition-colors">Lacak Pesanan (Cek Transaksi)</a></li>
+          <li><a href="calculator.html" class="hover:text-cyan-400 transition-colors">Kalkulator Winrate MLBB</a></li>
+          <li><a href="index.html#promo-section" class="hover:text-cyan-400 transition-colors">Promo & Diskon Hari Ini</a></li>
+        </ul>
+      </div>
+
+      <!-- Customer Support -->
+      <div>
+        <h5 class="font-bold text-white text-sm mb-3">Hubungi Kami</h5>
+        <p class="text-xs mb-2">Punya kendala pesanan? Hubungi CS kami:</p>
+        <div class="space-y-2">
+          <a href="https://wa.me/6281234567890" target="_blank" class="flex items-center gap-2 text-emerald-400 hover:underline">
+            <i class="fab fa-whatsapp"></i> +62 812-3456-7890 (WhatsApp)
+          </a>
+          <p class="text-slate-400 flex items-center gap-2">
+            <i class="far fa-envelope"></i> support@moizyshop.id
+          </p>
+          <p class="text-slate-400 flex items-center gap-2">
+            <i class="far fa-clock"></i> Layanan Buka: 24 Jam Nonstop
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/6281234567890?text=Halo%20Admin%20MOIZYSHOP%2C%20mau%20tanya%20top%20up" target="_blank" class="wa-floating flex items-center gap-2 bg-emerald-500 text-white font-bold text-xs px-4 py-3 rounded-full shadow-xl shadow-emerald-500/30">
+    <i class="fab fa-whatsapp text-lg"></i>
+    <span class="hidden sm:inline">Bantuan CS</span>
+  </a>
+
+  <!-- Mobile Bottom Sticky Navigation Bar -->
+  <div class="fixed bottom-0 left-0 right-0 z-40 bg-[#070e20]/95 backdrop-blur-md border-t border-sky-900/60 md:hidden flex items-center justify-around py-2 px-3 text-[11px] font-semibold text-slate-400">
+    <a href="index.html" class="flex flex-col items-center gap-0.5 text-cyan-400">
+      <i class="fas fa-home text-base"></i>
+      <span>Beranda</span>
+    </a>
+    <a href="index.html#katalog-game" class="flex flex-col items-center gap-0.5 hover:text-white">
+      <i class="fas fa-gamepad text-base"></i>
+      <span>Katalog</span>
+    </a>
+    <a href="tracking.html" class="flex flex-col items-center gap-0.5 hover:text-white">
+      <i class="fas fa-search text-base"></i>
+      <span>Lacak</span>
+    </a>
+    <a href="calculator.html" class="flex flex-col items-center gap-0.5 hover:text-white">
+      <i class="fas fa-calculator text-base"></i>
+      <span>Kalkulator</span>
+    </a>
+  </div>
+
+  <!-- Scripts -->
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
+

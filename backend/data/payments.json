@@ -1,0 +1,149 @@
+[
+  {
+    "group": "QRIS (Semua E-Wallet & M-Banking)",
+    "badge": "⚡ Tercepat & Tanpa Biaya Admin",
+    "items": [
+      {
+        "id": "qris",
+        "name": "QRIS Realtime",
+        "type": "qris",
+        "subtext": "BCA, Mandiri, BRI, DANA, GoPay, OVO, ShopeePay",
+        "fee": 0,
+        "feeType": "flat",
+        "icon": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Logo_QRIS.svg",
+        "color": "#00d2ff",
+        "recommended": true,
+        "isActive": true
+      }
+    ]
+  },
+  {
+    "group": "E-Wallet Indonesia",
+    "badge": "Verifikasi Otomatis 1-3 Detik",
+    "items": [
+      {
+        "id": "dana",
+        "name": "DANA",
+        "type": "ewallet",
+        "subtext": "Bayar langsung via aplikasi DANA",
+        "fee": 500,
+        "feeType": "flat",
+        "icon": "https://upload.wikimedia.org/wikipedia/commons/7/72/Logo_dana_blue.svg",
+        "color": "#118eea",
+        "isActive": true
+      },
+      {
+        "id": "gopay",
+        "name": "GoPay",
+        "type": "ewallet",
+        "subtext": "Gojek / GoPay App",
+        "fee": 500,
+        "feeType": "flat",
+        "icon": "https://upload.wikimedia.org/wikipedia/commons/8/86/Gopay_logo.svg",
+        "color": "#00aa13",
+        "isActive": true
+      },
+      {
+        "id": "ovo",
+        "name": "OVO",
+        "type": "ewallet",
+        "subtext": "OVO Cash & Points",
+        "fee": 750,
+        "feeType": "flat",
+        "icon": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Logo_ovo_purple.svg",
+        "color": "#4c2a86",
+        "isActive": true
+      },
+      {
+        "id": "shopeepay",
+        "name": "ShopeePay",
+        "type": "ewallet",
+        "subtext": "Scan QR atau Shopee App",
+        "fee": 500,
+        "feeType": "flat",
+        "icon": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Shopee.svg",
+        "color": "#ee4d2d",
+        "isActive": true
+      }
+    ]
+  },
+  {
+    "group": "Virtual Account Bank",
+    "badge": "Bebas Jam Offline",
+    "items": [
+      {
+        "id": "bca-va",
+        "name": "BCA Virtual Account",
+        "type": "va",
+        "subtext": "m-BCA, KlikBCA & ATM BCA",
+        "fee": 1000,
+        "feeType": "flat",
+        "icon": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Bank_Central_Asia.svg",
+        "color": "#00569f",
+        "isActive": true
+      },
+      {
+        "id": "mandiri-va",
+        "name": "Mandiri Livin' VA",
+        "type": "va",
+        "subtext": "Livin by Mandiri & ATM",
+        "fee": 1000,
+        "feeType": "flat",
+        "icon": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Bank_Mandiri_logo_2016.svg",
+        "color": "#003d79",
+        "isActive": true
+      },
+      {
+        "id": "bri-va",
+        "name": "BRI BRIVA",
+        "type": "va",
+        "subtext": "BRImo & ATM BRI",
+        "fee": 1000,
+        "feeType": "flat",
+        "icon": "https://upload.wikimedia.org/wikipedia/commons/9/97/Logo_BRI.png",
+        "color": "#00529c",
+        "isActive": true
+      },
+      {
+        "id": "bni-va",
+        "name": "BNI Virtual Account",
+        "type": "va",
+        "subtext": "BNI Mobile Banking & ATM",
+        "fee": 1000,
+        "feeType": "flat",
+        "icon": "https://upload.wikimedia.org/wikipedia/id/5/55/BNI_logo.svg",
+        "color": "#f15a24",
+        "isActive": true
+      }
+    ]
+  },
+  {
+    "group": "Gerai Minimarket",
+    "badge": "Bayar Tunai di Kasir",
+    "items": [
+      {
+        "id": "alfamart",
+        "name": "Alfamart / Alfamidi",
+        "type": "retail",
+        "subtext": "Tunjukkan kode bayar ke kasir",
+        "fee": 2500,
+        "feeType": "flat",
+        "icon": "https://upload.wikimedia.org/wikipedia/commons/8/86/Alfamart_logo.svg",
+        "color": "#ed1c24",
+        "isActive": true
+      },
+      {
+        "id": "indomaret",
+        "name": "Indomaret",
+        "type": "retail",
+        "subtext": "Tunjukkan kode bayar ke kasir",
+        "fee": 2500,
+        "feeType": "flat",
+        "icon": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Logo_Indomaret.png",
+        "color": "#00529c",
+        "isActive": true
+      }
+    ]
+  }
+]
+

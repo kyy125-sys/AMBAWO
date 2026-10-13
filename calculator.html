@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kalkulator MLBB Winrate & Zodiac - MOIZYSHOP</title>
+  <meta name="description" content="Hitung jumlah match kemenangan win streak yang dibutuhkan untuk mencapai target winrate Mobile Legends & estimasi diamond Zodiac.">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              darkest: '#050b18',
+              dark: '#0a1329',
+              card: '#0f1c3f',
+              cyan: '#00d2ff',
+              blue: '#0284c7'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-[#050b18] text-slate-100 selection:bg-cyan-500 selection:text-slate-950 pb-20 md:pb-0">
+
+  <!-- Navigation Bar -->
+  <header class="sticky top-0 z-40 glass-nav">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3.5 flex items-center justify-between">
+      
+      <!-- Brand Logo -->
+      <a href="index.html" class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center text-slate-950 shadow-lg shadow-cyan-500/25">
+          <i class="fas fa-bolt text-lg"></i>
+        </div>
+        <div class="flex flex-col">
+          <span class="text-xl sm:text-2xl font-black tracking-wider text-white font-heading">
+            MOIZY<span class="text-cyan-400">SHOP</span>
+          </span>
+          <span class="text-[9px] uppercase tracking-widest text-slate-400 -mt-1 font-bold">Tools Gamer</span>
+        </div>
+      </a>
+
+      <!-- Quick Nav -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a href="index.html" class="text-xs font-bold text-slate-300 hover:text-white bg-[#0f1c3f] border border-sky-900/60 px-3.5 py-2 rounded-xl flex items-center gap-1.5 transition-colors">
+          <i class="fas fa-home text-cyan-400"></i> Beranda
+        </a>
+        <a href="tracking.html" class="text-xs font-bold text-slate-300 hover:text-white bg-[#0f1c3f] border border-sky-900/60 px-3.5 py-2 rounded-xl flex items-center gap-1.5 transition-colors">
+          <i class="fas fa-search text-cyan-400"></i> Lacak Pesanan
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    
+    <div class="text-center mb-10">
+      <div class="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-400 flex items-center justify-center text-xl mx-auto mb-3">
+        <i class="fas fa-calculator"></i>
+      </div>
+      <h1 class="text-2xl sm:text-4xl font-black text-white font-heading">
+        KALKULATOR GAMER MLBB
+      </h1>
+      <p class="text-xs sm:text-sm text-slate-400 mt-1 max-w-md mx-auto">
+        Hitung target winrate idamanmu dan estimasi kebutuhan diamond event skin favorit dengan akurat.
+      </p>
+    </div>
+
+    <!-- Section 1: Winrate Calculator -->
+    <div class="bg-[#0f1c3f] border border-sky-800/80 rounded-3xl p-6 sm:p-8 shadow-2xl mb-8">
+      <div class="flex items-center gap-3 pb-4 border-b border-sky-900/80 mb-6">
+        <div class="w-9 h-9 rounded-xl bg-cyan-500/20 text-cyan-300 flex items-center justify-center font-bold">
+          <i class="fas fa-chart-line"></i>
+        </div>
+        <div>
+          <h2 class="text-lg font-bold text-white">Kalkulator Winrate Mobile Legends</h2>
+          <p class="text-xs text-slate-400">Berapa kemenangan beruntun (win streak) yang kamu butuhkan?</p>
+        </div>
+      </div>
+
+      <form id="wr-calculator-form" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">
+              Total Pertandingan
+            </label>
+            <input 
+              type="number" 
+              id="wr-total-match" 
+              placeholder="Contoh: 500" 
+              class="w-full bg-[#0a1329] border border-sky-900 rounded-xl px-4 py-2.5 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-cyan-400 font-bold"
+              required
+            >
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">
+              Total Winrate Saat Ini (%)
+            </label>
+            <input 
+              type="number" 
+              step="0.01" 
+              id="wr-current-pct" 
+              placeholder="Contoh: 52.5" 
+              class="w-full bg-[#0a1329] border border-sky-900 rounded-xl px-4 py-2.5 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-cyan-400 font-bold"
+              required
+            >
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">
+              Target Winrate (%)
+            </label>
+            <input 
+              type="number" 
+              step="0.01" 
+              id="wr-target-pct" 
+              placeholder="Contoh: 60" 
+              class="w-full bg-[#0a1329] border border-sky-900 rounded-xl px-4 py-2.5 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-cyan-400 font-bold"
+              required
+            >
+          </div>
+        </div>
+
+        <button 
+          type="submit" 
+          class="w-full sm:w-auto px-8 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black text-xs shadow-lg shadow-cyan-500/20 transition-all flex items-center justify-center gap-2"
+        >
+          <i class="fas fa-calculator"></i> Hitung Kemenangan Dibutuhkan
+        </button>
+      </form>
+
+      <!-- WR Result Box -->
+      <div id="wr-result-box" class="mt-6 hidden">
+        <!-- Rendered via JS -->
+      </div>
+    </div>
+
+    <!-- Section 2: Zodiac & Magic Wheel Calculator -->
+    <div class="bg-[#0f1c3f] border border-sky-800/80 rounded-3xl p-6 sm:p-8 shadow-2xl">
+      <div class="flex items-center gap-3 pb-4 border-b border-sky-900/80 mb-6">
+        <div class="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center font-bold">
+          <i class="fas fa-gem"></i>
+        </div>
+        <div>
+          <h2 class="text-lg font-bold text-white">Kalkulator Magic Wheel & Zodiac MLBB</h2>
+          <p class="text-xs text-slate-400">Estimasi diamond untuk mendapatkan Skin Legend / Zodiac</p>
+        </div>
+      </div>
+
+      <form id="zodiac-calculator-form" class="space-y-4">
+        <div class="max-w-sm">
+          <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">
+            Poin Zodiac / Magic Core Saat Ini
+          </label>
+          <input 
+            type="number" 
+            id="zodiac-current-points" 
+            placeholder="Contoh: 45 (Maksimal 100)" 
+            max="100" 
+            class="w-full bg-[#0a1329] border border-sky-900 rounded-xl px-4 py-2.5 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-cyan-400 font-bold"
+            required
+          >
+          <p class="text-[11px] text-slate-400 mt-1">Dibutuhkan 100 poin untuk mendapatkan skin.</p>
+        </div>
+
+        <button 
+          type="submit" 
+          class="w-full sm:w-auto px-8 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs shadow-lg shadow-amber-500/20 transition-all flex items-center justify-center gap-2"
+        >
+          <i class="fas fa-sparkles"></i> Hitung Estimasi Diamond
+        </button>
+      </form>
+
+      <!-- Zodiac Result Box -->
+      <div id="zodiac-result-box" class="mt-6 hidden">
+        <!-- Rendered via JS -->
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-[#040813] border-t border-sky-950/80 py-8 px-4 text-center text-slate-500 text-xs">
+    <p>© 2026 MOIZYSHOP. Platform Top Up Game Cepat & Terpercaya #1 di Indonesia.</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
+

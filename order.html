@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="id" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Top Up Game - MOIZYSHOP</title>
+  <meta name="description" content="Top up diamond dan voucher game resmi di MOIZYSHOP. Proses instan 1-3 detik, pembayaran terlengkap QRIS, DANA, GoPay, ShopeePay.">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              darkest: '#050b18',
+              dark: '#0a1329',
+              card: '#0f1c3f',
+              cyan: '#00d2ff',
+              blue: '#0284c7'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-[#050b18] text-slate-100 selection:bg-cyan-500 selection:text-slate-950 pb-28 md:pb-12">
+
+  <!-- Navigation Bar -->
+  <header class="sticky top-0 z-40 glass-nav">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3.5 flex items-center justify-between">
+      
+      <!-- Brand Logo & Back to Home -->
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="w-9 h-9 rounded-xl bg-[#0f1c3f] border border-sky-900/60 text-slate-300 hover:text-white flex items-center justify-center transition-colors">
+          <i class="fas fa-arrow-left text-sm"></i>
+        </a>
+        <a href="index.html" class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-lg bg-cyan-500 text-slate-950 flex items-center justify-center font-bold">
+            <i class="fas fa-bolt"></i>
+          </div>
+          <span class="text-xl font-black tracking-wider text-white font-heading">
+            MOIZY<span class="text-cyan-400">SHOP</span>
+          </span>
+        </a>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a href="tracking.html" class="text-xs font-bold text-slate-300 hover:text-cyan-400 bg-[#0f1c3f] border border-sky-900/60 px-3.5 py-2 rounded-xl flex items-center gap-1.5 transition-colors">
+          <i class="fas fa-search text-cyan-400"></i> <span class="hidden sm:inline">Lacak</span> Pesanan
+        </a>
+        <a href="calculator.html" class="text-xs font-bold text-slate-300 hover:text-amber-400 bg-[#0f1c3f] border border-sky-900/60 px-3.5 py-2 rounded-xl flex items-center gap-1.5 transition-colors">
+          <i class="fas fa-calculator text-amber-400"></i> <span class="hidden sm:inline">Kalkulator</span> WR
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    
+    <!-- Game Hero Banner Header -->
+    <div class="relative rounded-3xl overflow-hidden border border-sky-900/60 bg-[#0a1329] mb-8 shadow-xl">
+      <div class="relative h-44 sm:h-56 w-full overflow-hidden">
+        <img id="order-game-banner" src="" alt="Game Banner" class="w-full h-full object-cover opacity-40">
+        <div class="absolute inset-0 bg-gradient-to-t from-[#0a1329] via-[#0a1329]/60 to-transparent"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-[#0a1329] via-[#0a1329]/70 to-transparent"></div>
+      </div>
+
+      <div class="relative px-6 pb-6 -mt-16 sm:-mt-20 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2 mb-2">
+            <span id="order-game-badge" class="text-xs font-bold text-white px-2.5 py-0.5 rounded-full bg-sky-600 shadow-md">
+              HOT
+            </span>
+            <span class="text-xs text-emerald-400 font-semibold flex items-center gap-1">
+              <i class="fas fa-shield-alt"></i> 100% Legal & Terpercaya
+            </span>
+          </div>
+          <h1 id="order-game-title" class="text-2xl sm:text-4xl font-black text-white font-heading">
+            Loading Game...
+          </h1>
+          <p id="order-game-publisher" class="text-xs sm:text-sm text-cyan-400 font-bold uppercase tracking-wider mt-0.5">
+            Publisher
+          </p>
+          <p id="order-game-currency" class="text-xs text-slate-400 mt-1">
+            Top Up Resmi Instant
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2 text-xs text-slate-300 bg-[#060c1d]/80 px-4 py-2 rounded-2xl border border-sky-900/60 self-start sm:self-auto">
+          <i class="fas fa-bolt text-amber-400"></i>
+          <span>Pengiriman: <strong>1 - 3 Detik</strong></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Order Layout (Steps & Sticky Sidebar) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      
+      <!-- Left Column: Steps 1 to 4 -->
+      <div class="lg:col-span-8 space-y-6">
+        
+        <!-- STEP 1: Masukkan Data Akun / User ID -->
+        <section class="glass-panel rounded-3xl p-5 sm:p-6 shadow-xl relative overflow-hidden">
+          <div class="flex items-center justify-between pb-4 border-b border-sky-900/60 mb-5">
+            <div class="flex items-center gap-3">
+              <span class="step-number">1</span>
+              <div>
+                <h2 class="text-base sm:text-lg font-black text-white font-heading">
+                  MASUKKAN DATA AKUN
+                </h2>
+                <p class="text-xs text-slate-400">Pastikan ID dan server yang dimasukkan sudah sesuai</p>
+              </div>
+            </div>
+            <button type="button" id="btn-show-id-guide" class="text-xs font-bold text-cyan-400 hover:text-cyan-300 flex items-center gap-1.5 transition-colors">
+              <i class="far fa-question-circle"></i> Petunjuk ID
+            </button>
+          </div>
+
+          <!-- Dynamic Input Fields based on game -->
+          <div id="account-fields-container" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Injected via JavaScript -->
+          </div>
+        </section>
+
+        <!-- STEP 2: Pilih Nominal Top Up -->
+        <section class="glass-panel rounded-3xl p-5 sm:p-6 shadow-xl relative overflow-hidden">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-sky-900/60 mb-5">
+            <div class="flex items-center gap-3">
+              <span class="step-number">2</span>
+              <div>
+                <h2 class="text-base sm:text-lg font-black text-white font-heading">
+                  PILIH NOMINAL TOP UP
+                </h2>
+                <p class="text-xs text-slate-400">Pilih jumlah item atau bundle yang ingin dibeli</p>
+              </div>
+            </div>
+
+            <!-- Categories Tabs -->
+            <div id="denom-tabs-container" class="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none">
+              <!-- Injected via JavaScript -->
+            </div>
+          </div>
+
+          <!-- Denominations Grid -->
+          <div id="denominations-container" class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <!-- Injected via JavaScript -->
+          </div>
+        </section>
+
+        <!-- STEP 3: Pilih Metode Pembayaran -->
+        <section class="glass-panel rounded-3xl p-5 sm:p-6 shadow-xl relative overflow-hidden">
+          <div class="flex items-center gap-3 pb-4 border-b border-sky-900/60 mb-5">
+            <span class="step-number">3</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-black text-white font-heading">
+                PILIH METODE PEMBAYARAN
+              </h2>
+              <p class="text-xs text-slate-400">Tersedia QRIS, E-Wallet, Virtual Account dan Minimarket</p>
+            </div>
+          </div>
+
+          <!-- Payment Methods Accordion / Groups -->
+          <div id="payment-methods-container" class="space-y-4">
+            <!-- Injected via JavaScript -->
+          </div>
+        </section>
+
+        <!-- STEP 4: Kode Promo & Kontak WhatsApp -->
+        <section class="glass-panel rounded-3xl p-5 sm:p-6 shadow-xl relative overflow-hidden">
+          <div class="flex items-center gap-3 pb-4 border-b border-sky-900/60 mb-5">
+            <span class="step-number">4</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-black text-white font-heading">
+                KODE PROMO & NOMOR WHATSAPP
+              </h2>
+              <p class="text-xs text-slate-400">Bukti pembayaran dan nota digital akan dikirimkan ke kontak Anda</p>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <!-- Promo Voucher Input -->
+            <div>
+              <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">
+                Punya Kode Promo? (Opsional)
+              </label>
+              <div class="flex gap-2">
+                <input 
+                  type="text" 
+                  id="promo-input" 
+                  placeholder="Contoh: MOIZYHEMAT" 
+                  class="flex-1 bg-[#0a1329] border border-sky-900/80 rounded-xl px-4 py-2.5 text-white placeholder-slate-500 uppercase font-mono text-sm focus:outline-none focus:border-cyan-400 uppercase font-bold"
+                >
+                <button 
+                  type="button" 
+                  id="promo-apply-btn" 
+                  class="bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-xs px-5 py-2.5 rounded-xl transition-all shadow-md shadow-cyan-500/20 shrink-0"
+                >
+                  Pakai
+                </button>
+              </div>
+              <div id="promo-message" class="text-xs font-semibold mt-1.5"></div>
+              <div class="mt-2 flex flex-wrap gap-2 text-[11px] text-slate-400">
+                <span>Rekomendasi Kode:</span>
+                <button type="button" onclick="document.getElementById('promo-input').value='MOIZYHEMAT'; document.getElementById('promo-apply-btn').click();" class="text-cyan-400 hover:underline font-mono font-bold">
+                  MOIZYHEMAT (Diskon 10%)
+                </button>
+                <button type="button" onclick="document.getElementById('promo-input').value='BARU10'; document.getElementById('promo-apply-btn').click();" class="text-amber-400 hover:underline font-mono font-bold">
+                  BARU10 (Potongan 10rb)
+                </button>
+              </div>
+            </div>
+
+            <!-- WhatsApp Number Input -->
+            <div>
+              <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">
+                Nomor WhatsApp <span class="text-rose-400">*</span>
+              </label>
+              <div class="relative">
+                <input 
+                  type="tel" 
+                  id="whatsapp-input" 
+                  placeholder="Contoh: 081234567890" 
+                  class="w-full bg-[#0a1329] border border-sky-900/80 rounded-xl px-4 py-2.5 pl-11 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-cyan-400 font-medium"
+                >
+                <i class="fab fa-whatsapp absolute left-4 top-3 text-emerald-400 text-sm"></i>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-1">Kami akan mengirimkan notifikasi dan struk pembayaran ke nomor ini.</p>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Right Column: Sticky Order Summary (Desktop) -->
+      <div class="lg:col-span-4 sticky top-24">
+        <div class="glass-panel rounded-3xl p-5 sm:p-6 shadow-2xl border border-sky-800/80">
+          <div class="flex items-center gap-2 pb-4 border-b border-sky-900/60 mb-4">
+            <i class="fas fa-receipt text-cyan-400"></i>
+            <h3 class="text-base font-black text-white font-heading">RINGKASAN PESANAN</h3>
+          </div>
+
+          <div class="space-y-3 text-xs mb-6">
+            <div>
+              <span class="text-slate-400 block mb-0.5">Item Terpilih:</span>
+              <p id="summary-item-name" class="font-bold text-white text-sm">Pilih nominal terlebih dahulu</p>
+            </div>
+
+            <div class="pt-3 border-t border-sky-950 space-y-2">
+              <div class="flex justify-between text-slate-300">
+                <span>Harga Item</span>
+                <span id="summary-subtotal" class="font-semibold text-white">Rp 0</span>
+              </div>
+              <div class="flex justify-between text-slate-300">
+                <span>Biaya Pembayaran</span>
+                <span id="summary-fee" class="font-semibold text-white">Gratis</span>
+              </div>
+              <div id="summary-discount-row" class="flex justify-between text-emerald-400 hidden">
+                <span>Diskon Promo</span>
+                <span id="summary-discount" class="font-bold">- Rp 0</span>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-sky-900/80 flex items-baseline justify-between">
+              <span class="text-xs uppercase font-extrabold text-slate-300">Total Tagihan:</span>
+              <span id="summary-total" class="text-xl font-black text-amber-400">Rp 0</span>
+            </div>
+          </div>
+
+          <!-- Checkout Button -->
+          <button 
+            type="button" 
+            id="checkout-submit-btn" 
+            class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-cyan-500 via-sky-400 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-black text-sm shadow-lg shadow-cyan-500/30 transition-transform active:scale-95 flex items-center justify-center gap-2"
+          >
+            <i class="fas fa-lock"></i> Beli Sekarang
+          </button>
+
+          <div class="mt-4 flex items-center justify-center gap-4 text-[10px] text-slate-400">
+            <span class="flex items-center gap-1"><i class="fas fa-shield-alt text-emerald-400"></i> Garansi Aman</span>
+            <span class="flex items-center gap-1"><i class="fas fa-bolt text-amber-400"></i> Proses 1 Detik</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Mobile Sticky Bottom Checkout Bar (Identical to Codashop Mobile) -->
+  <div class="fixed bottom-0 left-0 right-0 z-40 bg-[#070e20]/95 backdrop-blur-md border-t border-sky-900/60 p-3 lg:hidden flex items-center justify-between gap-3 shadow-2xl">
+    <div>
+      <span class="text-[10px] text-slate-400 block font-medium">Total Pembayaran:</span>
+      <span id="mobile-bottom-total" class="text-base font-extrabold text-amber-400">Rp 0</span>
+    </div>
+    <button 
+      type="button" 
+      id="mobile-checkout-submit-btn" 
+      class="py-2.5 px-6 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-black text-xs shadow-lg shadow-cyan-500/30 flex items-center gap-2"
+    >
+      <i class="fas fa-bolt"></i> Beli Sekarang
+    </button>
+  </div>
+
+  <!-- MODAL: Panduan Cara Cek User ID -->
+  <div id="id-guide-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-[#0f1c3f] border border-sky-800 rounded-3xl max-w-md w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b border-sky-900">
+        <h4 id="guide-modal-title" class="font-bold text-white text-base">Petunjuk Menemukan User ID</h4>
+        <button id="close-id-guide" class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 flex items-center justify-center hover:text-white">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="py-4">
+        <div class="w-full aspect-video rounded-xl bg-slate-900 border border-sky-950 flex items-center justify-center mb-3 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=600&auto=format&fit=crop" class="w-full h-full object-cover opacity-60">
+        </div>
+        <p id="guide-modal-text" class="text-xs text-slate-300 leading-relaxed">
+          Buka game Anda, klik menu Avatar Profil di pojok layar utama. ID Anda akan terlihat tepat di bawah nama karakter Anda.
+        </p>
+      </div>
+      <button onclick="document.getElementById('id-guide-modal').classList.add('hidden')" class="w-full py-2.5 rounded-xl bg-cyan-500 text-slate-950 font-bold text-xs">
+        Saya Mengerti
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL: Konfirmasi Detail Pembelian -->
+  <div id="checkout-confirm-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-[#0f1c3f] border border-sky-700/80 rounded-3xl max-w-lg w-full p-6 shadow-2xl relative overflow-hidden animate-scale-up">
+      <div class="flex items-center justify-between pb-3 border-b border-sky-900">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-4 bg-cyan-400 rounded-sm"></span>
+          <h4 class="font-black text-white text-base font-heading">KONFIRMASI PESANAN</h4>
+        </div>
+      </div>
+
+      <div class="py-4 space-y-2.5 text-xs">
+        <div class="flex justify-between py-1.5 border-b border-sky-950">
+          <span class="text-slate-400">Game</span>
+          <span id="modal-conf-game" class="font-bold text-white">-</span>
+        </div>
+        <div class="flex justify-between py-1.5 border-b border-sky-950">
+          <span class="text-slate-400">Data Akun</span>
+          <span id="modal-conf-user" class="font-bold text-cyan-300">-</span>
+        </div>
+        <div class="flex justify-between py-1.5 border-b border-sky-950">
+          <span class="text-slate-400">Item Dipilih</span>
+          <span id="modal-conf-item" class="font-bold text-white">-</span>
+        </div>
+        <div class="flex justify-between py-1.5 border-b border-sky-950">
+          <span class="text-slate-400">Metode Bayar</span>
+          <span id="modal-conf-payment" class="font-bold text-white">-</span>
+        </div>
+        <div class="flex justify-between py-1.5 border-b border-sky-950">
+          <span class="text-slate-400">Nomor WhatsApp</span>
+          <span id="modal-conf-wa" class="font-bold text-white">-</span>
+        </div>
+        <div class="flex justify-between py-2 text-sm font-extrabold text-amber-400 pt-3">
+          <span>Total Bayar</span>
+          <span id="modal-conf-total">Rp 0</span>
+        </div>
+      </div>
+
+      <div class="flex gap-3 mt-4">
+        <button id="modal-conf-cancel" class="flex-1 py-3 rounded-xl bg-slate-800 text-slate-300 font-bold text-xs hover:bg-slate-700 transition-colors">
+          Batal
+        </button>
+        <button id="modal-conf-proceed" class="flex-1 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black text-xs shadow-lg shadow-cyan-500/20 transition-all flex items-center justify-center gap-1.5">
+          <i class="fas fa-check"></i> Konfirmasi & Bayar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Halaman Pembayaran Interaktif (QRIS / VA / Kasir) -->
+  <div id="payment-active-modal" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-[#0b1530] border border-sky-700/80 rounded-3xl max-w-lg w-full p-6 shadow-2xl my-8 relative">
+      
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between pb-4 border-b border-sky-900/80">
+        <div>
+          <span class="text-[10px] text-slate-400 uppercase tracking-widest font-bold">Instruksi Pembayaran</span>
+          <h3 class="text-base font-extrabold text-white flex items-center gap-2">
+            Invoice: <span id="pay-invoice-number" class="text-cyan-400 font-mono">MOIZY-XXXXXX</span>
+          </h3>
+        </div>
+        <button id="close-pay-modal" class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 flex items-center justify-center hover:text-white">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <!-- Payment Status & Countdown -->
+      <div class="py-4 text-center">
+        <div class="inline-block mb-3">
+          <span id="pay-status-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30">
+            MENUNGGU PEMBAYARAN
+          </span>
+        </div>
+
+        <p class="text-xs text-slate-400">Selesaikan pembayaran sebelum batas waktu berakhir:</p>
+        <div class="text-2xl font-mono font-black text-rose-400 my-1" id="payment-countdown-timer">
+          14:59
+        </div>
+
+        <div class="mt-2 text-xs text-slate-300">
+          Total Tagihan: <strong id="pay-total-amount" class="text-amber-400 text-base font-black">Rp 0</strong>
+        </div>
+        <p class="text-[11px] text-slate-400 mt-0.5" id="pay-method-name">QRIS</p>
+      </div>
+
+      <!-- Detail Box (QRIS code / VA number) -->
+      <div id="pay-specific-details" class="my-3">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="mt-6 flex flex-col gap-2">
+        <button id="simulate-paid-btn" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 font-black text-xs shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-2 transition-all">
+          <i class="fas fa-check-circle"></i> Saya Sudah Bayar (Simulasi Sukses)
+        </button>
+        <p class="text-[10px] text-center text-slate-500">
+          *Setelah pembayaran diterima, sistem MOIZYSHOP akan otomatis mengirim item dalam 1-3 detik.
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
+

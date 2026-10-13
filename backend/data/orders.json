@@ -1,0 +1,163 @@
+﻿[
+    {
+        "gameName":  "Genshin Impact",
+        "gamePublisher":  "HoYoverse",
+        "subtotal":  62000,
+        "gameId":  "genshin-impact",
+        "promo":  null,
+        "discount":  0,
+        "fee":  0,
+        "accountData":  {
+                            "nickname":  "SkyWalker_ID",
+                            "userId":  "839718514",
+                            "server":  "Asia"
+                        },
+        "whatsapp":  "085798150321",
+        "status":  "MENUNGGU_PEMBAYARAN",
+        "payment":  {
+                        "id":  "qris",
+                        "name":  "QRIS Realtime",
+                        "type":  "qris",
+                        "subtext":  "BCA, Mandiri, BRI, DANA, GoPay, OVO, ShopeePay",
+                        "fee":  0,
+                        "feeType":  "flat",
+                        "icon":  "https://upload.wikimedia.org/wikipedia/commons/a/a2/Logo_QRIS.svg",
+                        "color":  "#00d2ff",
+                        "recommended":  true
+                    },
+        "item":  {
+                     "id":  "gi-welkin",
+                     "name":  "Blessing of the Welkin Moon",
+                     "category":  "Welkin Moon",
+                     "amount":  "300 + 2700 Primogems",
+                     "bonus":  "Best Value!",
+                     "price":  62000,
+                     "originalPrice":  79000,
+                     "isHot":  true
+                 },
+        "invoiceId":  "MOIZY-179910",
+        "createdAt":  "2026-10-08T09:24:58.8023618Z",
+        "updatedAt":  "2026-10-08T09:24:58.8023618Z",
+        "total":  62000
+    },
+    {
+        "gameName":  "Mobile Legends",
+        "gamePublisher":  "Moonton",
+        "subtotal":  19800,
+        "gameId":  "mobile-legends",
+        "promo":  null,
+        "discount":  0,
+        "fee":  0,
+        "accountData":  {
+                            "userId":  "12345678",
+                            "zoneId":  "2041"
+                        },
+        "whatsapp":  "081299998888",
+        "status":  "MENUNGGU_PEMBAYARAN",
+        "payment":  {
+                        "fee":  0,
+                        "name":  "QRIS",
+                        "id":  "qris"
+                    },
+        "item":  {
+                     "price":  19800,
+                     "name":  "86 Diamonds",
+                     "id":  "mlbb-86"
+                 },
+        "invoiceId":  "MOIZY-696834",
+        "createdAt":  "2026-10-08T09:19:30.3802222Z",
+        "updatedAt":  "2026-10-08T09:19:30.3802222Z",
+        "total":  19800
+    },
+    {
+        "invoiceId":  "MOIZY-894102",
+        "createdAt":  "2026-10-08T13:42:10.000Z",
+        "updatedAt":  "2026-10-08T13:42:15.000Z",
+        "status":  "SUKSES",
+        "gameId":  "mobile-legends",
+        "gameName":  "Mobile Legends: Bang Bang",
+        "gamePublisher":  "Moonton",
+        "accountData":  {
+                            "userId":  "18492041",
+                            "zoneId":  "2041",
+                            "nickname":  "MOIZY_PRO_99"
+                        },
+        "item":  {
+                     "id":  "mlbb-pass",
+                     "name":  "Weekly Diamond Pass",
+                     "amount":  "1x Pass",
+                     "price":  27500
+                 },
+        "payment":  {
+                        "id":  "qris",
+                        "name":  "QRIS Realtime",
+                        "fee":  0
+                    },
+        "promo":  "MOIZYHEMAT",
+        "subtotal":  27500,
+        "fee":  0,
+        "discount":  2750,
+        "total":  24750,
+        "whatsapp":  "081298765432"
+    },
+    {
+        "invoiceId":  "MOIZY-720194",
+        "createdAt":  "2026-10-08T14:10:00.000Z",
+        "updatedAt":  "2026-10-08T14:10:05.000Z",
+        "status":  "SUKSES",
+        "gameId":  "free-fire",
+        "gameName":  "Free Fire \u0026 Free Fire MAX",
+        "gamePublisher":  "Garena",
+        "accountData":  {
+                            "userId":  "891029381",
+                            "nickname":  "ShadowHunter"
+                        },
+        "item":  {
+                     "id":  "ff-720",
+                     "name":  "720 Diamonds",
+                     "amount":  "720 Diamonds",
+                     "price":  91500
+                 },
+        "payment":  {
+                        "id":  "dana",
+                        "name":  "DANA",
+                        "fee":  500
+                    },
+        "promo":  null,
+        "subtotal":  91500,
+        "fee":  500,
+        "discount":  0,
+        "total":  92000,
+        "whatsapp":  "085712349900"
+    },
+    {
+        "invoiceId":  "MOIZY-318491",
+        "createdAt":  "2026-10-08T14:35:22.000Z",
+        "updatedAt":  "2026-10-08T14:35:22.000Z",
+        "status":  "MENUNGGU_PEMBAYARAN",
+        "gameId":  "valorant",
+        "gameName":  "Valorant",
+        "gamePublisher":  "Riot Games",
+        "accountData":  {
+                            "userId":  "Jett#INA",
+                            "nickname":  "SkyWalker_ID"
+                        },
+        "item":  {
+                     "id":  "val-1000",
+                     "name":  "1000 Points",
+                     "amount":  "1000 VP",
+                     "price":  98000
+                 },
+        "payment":  {
+                        "id":  "bca-va",
+                        "name":  "BCA Virtual Account",
+                        "fee":  1000
+                    },
+        "promo":  "BARU10",
+        "subtotal":  98000,
+        "fee":  1000,
+        "discount":  10000,
+        "total":  89000,
+        "whatsapp":  "081344556677"
+    }
+]

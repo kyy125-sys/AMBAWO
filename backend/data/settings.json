@@ -1,0 +1,32 @@
+{
+  "storeName": "MOIZYSHOP",
+  "tagline": "Top Up Game Cepat, Aman & Terpercaya #1",
+  "whatsappCS": "6281234567890",
+  "emailSupport": "support@moizyshop.id",
+  "paymentGateways": {
+    "tripay": {
+      "enabled": false,
+      "mode": "sandbox",
+      "merchantCode": "T12345",
+      "apiKey": "DEV-YOUR-API-KEY",
+      "privateKey": "YOUR-PRIVATE-KEY"
+    },
+    "midtrans": {
+      "enabled": false,
+      "mode": "sandbox",
+      "serverKey": "SB-Mid-server-YOUR-KEY",
+      "clientKey": "SB-Mid-client-YOUR-KEY"
+    },
+    "digiflazz": {
+      "enabled": false,
+      "username": "moizyshop",
+      "apiKey": "dev-digiflazz-key"
+    }
+  },
+  "features": {
+    "autoVerification": true,
+    "instantDelivery": true,
+    "maintenanceMode": false
+  }
+}
+

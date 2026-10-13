@@ -1,0 +1,255 @@
+/* ==========================================================================
+   MOIZYSHOP - Dark Blue Gaming Theme
+   Modern, Sleek, Responsive Top-Up Website
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,700&family=Rajdhani:wght@600;700;800&display=swap');
+
+:root {
+  --font-main: 'Plus Jakarta Sans', sans-serif;
+  --font-heading: 'Rajdhani', sans-serif;
+  
+  /* Color Palette - Deep Navy Gaming */
+  --bg-darkest: #050b18;
+  --bg-dark: #0a1329;
+  --bg-card: #0f1c3f;
+  --bg-card-hover: #16285a;
+  --bg-card-active: #1a3375;
+  --border-subtle: rgba(56, 189, 248, 0.12);
+  --border-active: #00d2ff;
+  
+  /* Accents */
+  --primary-blue: #0284c7;
+  --primary-cyan: #00d2ff;
+  --accent-gold: #fbbf24;
+  --accent-emerald: #10b981;
+  --accent-rose: #f43f5e;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-main);
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--bg-darkest);
+  color: #f1f5f9;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Background Atmosphere Glows */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 20%;
+  width: 600px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(2, 132, 199, 0.15) 0%, rgba(5, 11, 24, 0) 70%);
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  bottom: 10%;
+  right: 15%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(0, 210, 255, 0.08) 0%, rgba(5, 11, 24, 0) 70%);
+  filter: blur(90px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #070e1f;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e3a8a;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #0284c7;
+}
+
+/* Heading Font */
+.font-heading {
+  font-family: var(--font-heading);
+  letter-spacing: 0.5px;
+}
+
+/* Glow & Glass Utilities */
+.glass-panel {
+  background: rgba(15, 28, 63, 0.75);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-subtle);
+}
+
+.glass-nav {
+  background: rgba(10, 19, 41, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.12);
+}
+
+.glow-blue {
+  box-shadow: 0 0 25px rgba(0, 210, 255, 0.25);
+}
+
+.glow-cyan-sm {
+  box-shadow: 0 0 12px rgba(0, 210, 255, 0.35);
+}
+
+.text-glow {
+  text-shadow: 0 0 16px rgba(0, 210, 255, 0.6);
+}
+
+/* Card Hover Transitions */
+.game-card {
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.game-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px -5px rgba(2, 132, 199, 0.3);
+  border-color: rgba(0, 210, 255, 0.5);
+}
+
+.game-card:hover img {
+  transform: scale(1.06);
+}
+
+.game-card img {
+  transition: transform 0.4s ease;
+}
+
+/* Shimmer Animation for Badges */
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(200%); }
+}
+
+.shimmer-badge::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  animation: shimmer 2.5s infinite;
+}
+
+/* Selection Cards (Nominal & Payment) */
+.selectable-card {
+  transition: all 0.2s ease;
+  cursor: pointer;
+  border: 1.5px solid rgba(56, 189, 248, 0.15);
+  background: rgba(15, 28, 63, 0.7);
+  position: relative;
+}
+
+.selectable-card:hover {
+  border-color: rgba(0, 210, 255, 0.5);
+  background: rgba(22, 40, 90, 0.85);
+  transform: translateY(-2px);
+}
+
+.selectable-card.selected {
+  border-color: var(--primary-cyan) !important;
+  background: linear-gradient(145deg, rgba(14, 52, 115, 0.95), rgba(10, 29, 72, 0.95)) !important;
+  box-shadow: 0 0 0 1px var(--primary-cyan), 0 8px 24px -4px rgba(0, 210, 255, 0.35) !important;
+}
+
+.selectable-card.selected .check-indicator {
+  opacity: 1 !important;
+  transform: scale(1) !important;
+}
+
+/* Badge Pulse */
+@keyframes pulse-subtle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(1.03); }
+}
+
+.pulse-badge {
+  animation: pulse-subtle 2s infinite ease-in-out;
+}
+
+/* Notification Ticker */
+.ticker-wrap {
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* Step Number Badge */
+.step-number {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0284c7, #00d2ff);
+  color: #050b18;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  box-shadow: 0 0 12px rgba(0, 210, 255, 0.4);
+}
+
+/* Floating WhatsApp Button */
+.wa-floating {
+  position: fixed;
+  bottom: 85px;
+  right: 24px;
+  z-index: 45;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (min-width: 768px) {
+  .wa-floating {
+    bottom: 30px;
+    right: 30px;
+  }
+}
+
+.wa-floating:hover {
+  transform: scale(1.1) translateY(-3px);
+  box-shadow: 0 10px 25px rgba(37, 211, 102, 0.45);
+}
+
+/* Hide elements for printable invoice */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-receipt, #printable-receipt * {
+    visibility: visible;
+  }
+  #printable-receipt {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: #ffffff !important;
+    color: #000000 !important;
+    padding: 20px;
+  }
+}
+
