@@ -49,6 +49,18 @@ Website top up item dan voucher game siap pakai terinspirasi oleh **Codashop**, 
 
 ---
 
+## 🚀 Deploy ke Vercel
+
+1. Import repository ini di Vercel.
+2. Gunakan pengaturan build default dari `vercel.json`:
+   - Build command: `npm run build`
+   - Output directory: `dist`
+3. Deploy. Build hanya menerbitkan halaman HTML dan folder `assets`; file backend dan data JSON tidak ikut dipublikasikan.
+
+Vercel menayangkan versi frontend statis. Pesanan demo disimpan di penyimpanan browser masing-masing pengguna. Backend Express saat ini menyimpan pesanan ke file JSON, sehingga tidak cocok dijalankan sebagai Vercel Function dan tidak menyediakan penyimpanan pesanan bersama yang persisten. Untuk transaksi produksi, hubungkan API ke database eksternal yang persisten dan deploy sebagai Vercel Functions atau layanan backend terpisah.
+
+---
+
 ## 🚀 Cara Menjalankan Website
 
 Website ini dibuat **murni berbasis client-side web technology (HTML5, Tailwind CSS, FontAwesome, JavaScript modern)**, sehingga **tidak memerlukan install Node.js, Python, atau build compiler apapun**:
@@ -79,6 +91,9 @@ moizyshop/
 ├── calculator.html     # Fitur Khusus: Kalkulator Winrate & Zodiac MLBB
 ├── admin.html          # Panel Dashboard Admin (Omset, Manajemen Pesanan, Status Update)
 ├── run-server.bat      # 1-Klik Launcher Backend Server Windows
+├── package.json        # Perintah build frontend untuk Vercel
+├── vercel.json         # Konfigurasi build dan output Vercel
+├── scripts/build.js    # Menyalin halaman dan aset publik ke dist/
 │
 ├── assets/
 │   ├── css/style.css   # Custom CSS: Tema Biru Tua, Efek Glow & Glassmorphism

@@ -3,13 +3,19 @@
  * Connects frontend to backend REST API with seamless local fallback
  */
 
-const API_BASE_URL = 'http://localhost:5000/api';
+const isLocalEnvironment =
+  window.location.protocol === 'file:' ||
+  window.location.hostname === 'localhost' ||
+  window.location.hostname === '127.0.0.1';
+const API_BASE_URL = isLocalEnvironment ? 'http://localhost:5000/api' : null;
 
 const MoizyAPI = {
   isBackendAvailable: false,
 
   // Check if Backend Server is active
   async checkHealth() {
+    if (!API_BASE_URL) return false;
+
     try {
       const res = await fetch(`${API_BASE_URL}/health`, { method: 'GET', cache: 'no-cache' });
       if (res.ok) {

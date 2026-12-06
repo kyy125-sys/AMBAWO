@@ -11,7 +11,9 @@ MOIZYSHOP menyediakan **2 opsi backend** yang dapat disesuaikan dengan kebutuhan
 | Opsi | File Utama | Deskripsi & Kelebihan |
 | :--- | :--- | :--- |
 | **1. Native Windows Server (Zero-Install)** | `backend/server.ps1`<br>`run-server.bat` | **Langsung jalan di Windows tanpa install apa pun!** Memanfaatkan .NET HttpListener bawaan OS Windows. Dilengkapi CORS, file storage JSON, dan static file server. Cukup klik 2x `run-server.bat`. |
-| **2. Node.js & Express (Production-Ready)** | `backend/server.js`<br>`backend/package.json` | Standar industri untuk deploy ke VPS Linux, Docker, Render, Vercel, atau Railway. Mendukung integrasi webhook Tripay/Midtrans. |
+| **2. Node.js & Express** | `backend/server.js`<br>`backend/package.json` | Untuk deploy ke VPS Linux, Docker, Render, atau Railway. Mendukung integrasi webhook Tripay/Midtrans. |
+
+> **Catatan Vercel:** konfigurasi Vercel di root hanya membangun dan menerbitkan frontend statis. Backend Express ini menulis pesanan ke file JSON, sedangkan filesystem Vercel Functions tidak menyediakan penyimpanan persisten. Jangan deploy backend ini sebagai Vercel Function untuk transaksi produksi tanpa terlebih dahulu mengganti penyimpanannya dengan database persisten.
 
 Kedua server berjalan di **Port 5000** (`http://localhost:5000`) dengan struktur endpoint dan format data yang 100% identik!
 
