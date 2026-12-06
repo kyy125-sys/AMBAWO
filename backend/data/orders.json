@@ -13,7 +13,7 @@
                             "server":  "Asia"
                         },
         "whatsapp":  "085798150321",
-        "status":  "MENUNGGU_PEMBAYARAN",
+        "status":  "SUKSES",
         "payment":  {
                         "id":  "qris",
                         "name":  "QRIS Realtime",
@@ -37,7 +37,7 @@
                  },
         "invoiceId":  "MOIZY-179910",
         "createdAt":  "2026-10-08T09:24:58.8023618Z",
-        "updatedAt":  "2026-10-08T09:24:58.8023618Z",
+        "updatedAt":  "2026-10-14T04:30:17.0455630Z",
         "total":  62000
     },
     {
@@ -53,7 +53,7 @@
                             "zoneId":  "2041"
                         },
         "whatsapp":  "081299998888",
-        "status":  "MENUNGGU_PEMBAYARAN",
+        "status":  "SUKSES",
         "payment":  {
                         "fee":  0,
                         "name":  "QRIS",
@@ -66,7 +66,7 @@
                  },
         "invoiceId":  "MOIZY-696834",
         "createdAt":  "2026-10-08T09:19:30.3802222Z",
-        "updatedAt":  "2026-10-08T09:19:30.3802222Z",
+        "updatedAt":  "2026-10-14T04:30:19.2730044Z",
         "total":  19800
     },
     {
@@ -133,8 +133,8 @@
     {
         "invoiceId":  "MOIZY-318491",
         "createdAt":  "2026-10-08T14:35:22.000Z",
-        "updatedAt":  "2026-10-08T14:35:22.000Z",
-        "status":  "MENUNGGU_PEMBAYARAN",
+        "updatedAt":  "2026-10-14T04:30:21.5076552Z",
+        "status":  "SUKSES",
         "gameId":  "valorant",
         "gameName":  "Valorant",
         "gamePublisher":  "Riot Games",
